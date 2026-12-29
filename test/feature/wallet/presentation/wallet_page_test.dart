@@ -114,6 +114,9 @@ void main() {
         ),
       ),
     );
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(biometricService.authenticationCount, 1);
 
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
     await tester.pump();
@@ -123,7 +126,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
 
-    expect(biometricService.authenticationCount, 1);
+    expect(biometricService.authenticationCount, 2);
     expect(find.text('Your wallet is empty'), findsOneWidget);
   });
 
