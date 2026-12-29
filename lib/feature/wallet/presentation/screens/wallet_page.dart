@@ -36,7 +36,7 @@ class WalletPage extends StatefulWidget {
 class _WalletPageState extends State<WalletPage> with WidgetsBindingObserver {
   late final BiometricService _biometricService;
   late final BiometricPreferenceService _biometricPreferenceService;
-  bool _isAuthenticated = true;
+  bool _isAuthenticated = false;
   bool _isAuthenticating = false;
 
   @override
@@ -48,6 +48,7 @@ class _WalletPageState extends State<WalletPage> with WidgetsBindingObserver {
         widget.biometricPreferenceService ??
         context.read<BiometricPreferenceService>();
     WidgetsBinding.instance.addObserver(this);
+    unawaited(_authenticate());
   }
 
   @override

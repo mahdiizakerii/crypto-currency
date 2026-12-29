@@ -1,6 +1,5 @@
 import 'package:crypto_currency/config/services/biometric_preference_service.dart';
 import 'package:crypto_currency/config/services/biometric_service.dart';
-import 'package:crypto_currency/feature/login/bloc/login_bloc.dart';
 import 'package:crypto_currency/feature/login/data/data%20source/biometric_local_datasource.dart';
 import 'package:crypto_currency/feature/login/data/data%20source/repository/biometric_repository_impl.dart';
 import 'package:crypto_currency/feature/login/domain/repository/biometric_repository.dart';
@@ -111,11 +110,4 @@ void setup() {
     () => AuthenticateBiometric(locator()),
   );
 
-  // login bloc
-  locator.registerFactory<LoginBloc>(
-    () => LoginBloc(
-      checkBiometricAvailability: locator(),
-      authenticateBiometric: locator(),
-    ),
-  );
 }

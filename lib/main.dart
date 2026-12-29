@@ -1,7 +1,6 @@
 import 'package:crypto_currency/config/services/biometric_preference_service.dart';
 import 'package:crypto_currency/config/services/biometric_service.dart';
 import 'package:crypto_currency/core/utils/app_theme.dart';
-import 'package:crypto_currency/feature/login/bloc/login_bloc.dart';
 import 'package:crypto_currency/feature/coinlist/presentation/bloc/market_bloc.dart';
 import 'package:crypto_currency/feature/news/presentation/bloc/news_bloc.dart';
 import 'package:crypto_currency/feature/collectibles/presentation/bloc/collectibles_bloc.dart';
@@ -35,7 +34,6 @@ class TonKeeperApp extends StatelessWidget {
       child: MultiBlocProvider(
         providers: [
           BlocProvider<WalletBloc>(create: (_) => locator<WalletBloc>()),
-          BlocProvider<LoginBloc>(create: (_) => locator<LoginBloc>()),
           BlocProvider<MarketBloc>(create: (_) => locator<MarketBloc>()),
           BlocProvider<NewsBloc>(create: (_) => locator<NewsBloc>()),
           BlocProvider<CollectiblesBloc>(
@@ -46,7 +44,7 @@ class TonKeeperApp extends StatelessWidget {
           title: 'TonKeeper',
           debugShowCheckedModeBanner: false,
           theme: AppTheme.dark,
-          initialRoute: AppRoutes.login,
+          initialRoute: AppRoutes.wallet,
           routes: AppRoutes.routes,
         ),
       ),
